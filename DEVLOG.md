@@ -327,3 +327,9 @@ button wider. Test: `test_about`. No reviewers (the owner).
 
 12 pixels at 100% between the About box's buttons and the update check's answer beside them (the owner's
 screenshot: the text touched Check for update). Test: `test_about`. No reviewers (the owner).
+
+## 7 December 2026: version 0.4.50, the About box as the changed section 6
+
+The whole About box in 11 pt (the name bold at 1.4 times that), following the UI scale; Check for update exactly 150
+pixels wide and Close 100; the update answer 16 pixels after Check for update, in 360 pixels that wrap. Test:
+`test_about`. No reviewers (the owner); the README's About picture was not taken again.

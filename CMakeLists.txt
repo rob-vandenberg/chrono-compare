@@ -17,7 +17,7 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-compare VERSION 0.4.49 LANGUAGES CXX)
+project(chrono-compare VERSION 0.4.50 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
 # CMakeLists.txt 0.4.45

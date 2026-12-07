@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_about.cpp 0.4.49
+// test_about.cpp 0.4.50
 
 // --- Version history ----------------------------------------------------
+// v0.4.50: 11 pt, the buttons exactly 150 and 100 wide, the answer 16 after Check for update and 360 wide
 // v0.4.49: 12 pixels between Check for update and the answer
 // v0.4.48: Check for update 150 pixels wide, Close 100
 // v0.4.47: As section 6 of the application requirements: sizes, colours, keys, the licence file only
@@ -210,7 +211,10 @@ void TestAbout::the_three_lines_are_as_high_as_the_icon()
         }
         const QLabel* answer = about->answerLabel();
         const QPushButton* check = about->checkButton();
-        QCOMPARE(at(answer).x() - (at(check).x() + check->width()), scaledSize(12));
+        QCOMPARE(at(answer).x() - (at(check).x() + check->width()), scaledSize(16));
+        QCOMPARE(answer->width(), scaledSize(360));
+        QVERIFY(answer->wordWrap());
+        QCOMPARE(copyright->font().pointSizeF(), scaledFont([] { QFont f; f.setPointSizeF(11); return f; }()).pointSizeF());
         // Made bigger, only the licence field grows.
         about->resize(scaledSize(889), scaledSize(696));
         QTRY_COMPARE(licence->size(), QSize(scaledSize(829), scaledSize(502)));
