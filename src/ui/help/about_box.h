@@ -20,18 +20,21 @@
 #include <QDialog>
 
 // --- Version ------------------------------------------------------------
-// about_box.h 0.4.40
+// about_box.h 0.4.47
 
 // --- Version history ----------------------------------------------------
+// v0.4.47: The licence read from the installed file beside the drawing thread; the colours of both themes
 // v0.4.40: Initial release
 
 class QLabel;
+class QEvent;
 class QPlainTextEdit;
 class QPushButton;
 class QSettings;
 
 namespace chrono_compare {
 
+class LicenceScrollBar;
 class Updater;
 
 // Help > About... and F1: a window, not a dialog box, since it holds the
@@ -43,21 +46,32 @@ class AboutBox : public QDialog
 public:
     AboutBox(QSettings& settings, Updater& updater, QWidget* parent = nullptr);
 
+    // The licence as shown; empty until it is read, or when its file cannot be read.
     QString licenceText() const;
     QPushButton* checkButton() const { return m_check; }
     // The update check's answer: checking, up to date, GitHub not reached, not installed from a package.
     QLabel* answerLabel() const { return m_answer; }
 
+signals:
+    // The licence file was read and its text put in the field.
+    void licenceShown();
+
 protected:
     void done(int result) override;
+    bool event(QEvent* event) override;
 
 private:
     void showAnswer();
+    void readLicence();
+    void showColors();
 
     QSettings& m_settings;
     Updater& m_updater;
     QPlainTextEdit* m_licence;
+    QPushButton* m_close;
     QPushButton* m_check;
+    LicenceScrollBar* m_scrollBar = nullptr;
+    QLabel* m_link = nullptr;
     QLabel* m_answer;
 };
 

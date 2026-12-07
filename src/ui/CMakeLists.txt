@@ -16,9 +16,10 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 # --- Version ------------------------------------------------------------
-# src/ui/CMakeLists.txt 0.4.40
+# src/ui/CMakeLists.txt 0.4.47
 
 # --- Version history ----------------------------------------------------
+# v0.4.47: The About box reads the installed LICENSE, no longer a resource; a development build reads the project's
 # v0.4.40: Qt Network, for the update function; the LICENSE as a resource, for the About window
 # v0.1.21: Two sets of icons
 # v0.1.20: Qt D-Bus, for network places
@@ -34,6 +35,8 @@ chrono_compare_sources(ui_sources)
 qt_add_library(chrono_compare_ui OBJECT ${ui_sources})
 target_include_directories(chrono_compare_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(chrono_compare_ui PUBLIC chrono_compare_core Qt6::Widgets Qt6::Svg Qt6::DBus Qt6::Network)
+# The About box's licence when the program does not run from the package (a development build).
+target_compile_definitions(chrono_compare_ui PRIVATE CHRONO_COMPARE_SOURCE_LICENSE="${PROJECT_SOURCE_DIR}/LICENSE")
 # The two sets of icons, the program's own icon and the fonts (D-029). .gitignore names every image.
 file(GLOB light_icons CONFIGURE_DEPENDS RELATIVE ${PROJECT_SOURCE_DIR}/art/icons-light
     ${PROJECT_SOURCE_DIR}/art/icons-light/*.svg)
@@ -55,7 +58,6 @@ qt_add_resources(chrono_compare_ui chrono_compare_assets
     BASE "${PROJECT_SOURCE_DIR}"
     FILES
         ${art_files}
-        "${PROJECT_SOURCE_DIR}/LICENSE"
         "${PROJECT_SOURCE_DIR}/fonts/NotoSans-Regular.ttf"
         "${PROJECT_SOURCE_DIR}/fonts/NotoSans-Bold.ttf"
         "${PROJECT_SOURCE_DIR}/fonts/NotoSansMono-Regular.ttf"

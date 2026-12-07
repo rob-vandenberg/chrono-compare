@@ -306,3 +306,14 @@ Compare dark, Picture Compare light, Settings > General light, the update offer 
 private program in `scratchpad/readme-pictures/` from made-up files in a temporary folder. New Settings section; the
 lines "not released yet" and "when the first version is released" removed; Compare these files and Compare these
 folders added. No code changed, no tests, no reviewers.
+
+## 7 December 2026: version 0.4.47, the About box as in the application requirements
+
+The About box follows section 6 of the application requirements (D-039 item 5): 18-pixel margins and gaps, an
+80-pixel icon, the name bold at 1.4 times the font and following the UI scale, a 629 x 302 licence field with a
+separate 18-pixel scroll bar, 36-pixel buttons with Close as default, 689 x 496 first and smallest size, the focus and
+keys on the licence, the mandatory colours of both themes. The licence is only the AGPL text, read beside the drawing
+thread from `/usr/share/doc/chrono-compare/LICENSE` (a development build reads the project's own); the built-in copy is
+gone. New files `help/licence_text`, `help/licence_scroll_bar`, `help/about_colors.h`. Tests: `test_about` (9) and
+`test_help_menu` (8) pass. Two review rounds: the installed licence path, the button states and Shift with the keys
+were fixed after the first; the second found nothing real. The README's About picture taken again.
