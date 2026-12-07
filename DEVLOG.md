@@ -322,3 +322,8 @@ were fixed after the first; the second found nothing real. The README's About pi
 
 Check for update at least 150 pixels wide and Close at least 100 at 100% (the owner); a longer label still makes a
 button wider. Test: `test_about`. No reviewers (the owner).
+
+## 7 December 2026: version 0.4.49, room around the update check's answer
+
+12 pixels at 100% between the About box's buttons and the update check's answer beside them (the owner's
+screenshot: the text touched Check for update). Test: `test_about`. No reviewers (the owner).

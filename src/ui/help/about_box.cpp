@@ -46,9 +46,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// about_box.cpp 0.4.48
+// about_box.cpp 0.4.49
 
 // --- Version history ----------------------------------------------------
+// v0.4.49: 12 pixels between the buttons and the update check's answer (the owner)
 // v0.4.48: Check for update at least 150 pixels wide, Close at least 100 (the owner)
 // v0.4.47: As section 6 of the application requirements: sizes, colours of both themes, a scroll bar beside the
 //          licence, the licence file the package installs, the focus on the licence
@@ -78,6 +79,7 @@ constexpr int buttonPadding = 12;
 // The owner, 7 December 2026; a longer label (a translation) makes a button wider.
 constexpr int checkWidth = 150;
 constexpr int closeWidth = 100;
+constexpr int buttonToAnswer = 12;
 // 18 + 629 + 6 + 18 + 18 wide, 18 + 80 + 18 + 302 + 24 + 36 + 18 high.
 constexpr int contentWidth = margin + licenceWidth + licenceToScrollBar + scrollBarWidth + margin;
 constexpr int contentHeight = margin + iconSize + iconToLicence + licenceHeight + licenceToButtons + buttonHeight + margin;
@@ -262,7 +264,8 @@ AboutBox::AboutBox(QSettings& settings, Updater& updater, QWidget* parent)
     layout->addLayout(top);
     layout->addLayout(licenceRow, 1);
     layout->addLayout(buttons);
-    whenScaled(this, [this, layout, top, licenceRow, heading, name] {
+    whenScaled(this, [this, layout, top, licenceRow, heading, name, buttons] {
+        buttons->setSpacing(scaledSize(buttonToAnswer));
         const int edge = scaledSize(margin);
         layout->setContentsMargins(edge, edge, edge, edge);
         top->setSpacing(scaledSize(iconToText));

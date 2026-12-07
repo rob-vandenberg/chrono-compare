@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_about.cpp 0.4.48
+// test_about.cpp 0.4.49
 
 // --- Version history ----------------------------------------------------
+// v0.4.49: 12 pixels between Check for update and the answer
 // v0.4.48: Check for update 150 pixels wide, Close 100
 // v0.4.47: As section 6 of the application requirements: sizes, colours, keys, the licence file only
 // v0.4.46: 15 pixels from the icon to the text, 17 to the licence, the icon in the middle of the lines
@@ -207,6 +208,9 @@ void TestAbout::the_three_lines_are_as_high_as_the_icon()
             QCOMPARE(at(button).y(), at(licence).y() + licence->height() + scaledSize(24));
             QCOMPARE(about->height() - (at(button).y() + button->height()), scaledSize(18));
         }
+        const QLabel* answer = about->answerLabel();
+        const QPushButton* check = about->checkButton();
+        QCOMPARE(at(answer).x() - (at(check).x() + check->width()), scaledSize(12));
         // Made bigger, only the licence field grows.
         about->resize(scaledSize(889), scaledSize(696));
         QTRY_COMPARE(licence->size(), QSize(scaledSize(829), scaledSize(502)));
