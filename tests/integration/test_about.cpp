@@ -24,6 +24,7 @@
 #include "help/help_commands.h"
 #include "sessions/program.h"
 #include "settings/appearance.h"
+#include "settings/program_scale.h"
 #include "update/updater.h"
 #include "version.h"
 
@@ -34,12 +35,14 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <cmath>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_about.cpp 0.4.40
+// test_about.cpp 0.4.44
 
 // --- Version history ----------------------------------------------------
+// v0.4.44: The three lines beside the icon are as high as the icon
 // v0.4.40: Initial release: the About window
 
 using namespace chrono_compare;
@@ -55,6 +58,7 @@ private slots:
     void a_copy_not_from_a_package_says_so_in_the_about_window();
     void f1_opens_one_about_window_that_is_a_window();
     void the_about_window_has_the_size_the_text_and_the_icon_of_the_chrono_programs();
+    void the_three_lines_are_as_high_as_the_icon();
 
 private:
     MainWindow* window() const { return m_program->windows().windows().last(); }
@@ -146,6 +150,27 @@ void TestAbout::the_about_window_has_the_size_the_text_and_the_icon_of_the_chron
     QTRY_COMPARE(about->size(), QSize(560, 440));
     QTRY_VERIFY((about->frameGeometry().center() - window()->frameGeometry().center()).manhattanLength() <= 2);
     about->accept();
+}
+
+void TestAbout::the_three_lines_are_as_high_as_the_icon()
+{
+    for (const int percent : {100, 200}) {
+        setProgramScale(percent);
+        AboutBox* about = m_program->help().showAbout(window());
+        QVERIFY(QTest::qWaitForWindowExposed(about));
+        const auto* icon = about->findChild<QLabel*>(QStringLiteral("program-icon"));
+        const auto* name = about->findChild<QLabel*>(QStringLiteral("name-line"));
+        const auto* copyright = about->findChild<QLabel*>(QStringLiteral("copyright-line"));
+        const auto* link = about->findChild<QLabel*>(QStringLiteral("link-line"));
+        QVERIFY(icon && name && copyright && link);
+        const auto top = [about](const QWidget* widget) { return widget->mapTo(about, QPoint(0, 0)).y(); };
+        QTRY_COMPARE(top(name), top(icon));
+        QCOMPARE(top(link) + link->height(), top(icon) + icon->height());
+        const double middle = (top(name) + name->height() / 2.0 + top(link) + link->height() / 2.0) / 2.0;
+        QVERIFY2(std::abs(top(copyright) + copyright->height() / 2.0 - middle) <= 1.0, qPrintable(QString::number(percent)));
+        about->close();
+    }
+    setProgramScale(100);
 }
 
 QTEST_MAIN(TestAbout)

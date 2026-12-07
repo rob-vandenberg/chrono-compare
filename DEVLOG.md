@@ -284,3 +284,8 @@ Two items more in Dolphin's right-click menu, for exactly two files or exactly t
 (`packaging/chrono-compare-these-*.desktop`); the options `--compare-these-files` and `--compare-these-folders` open
 the pair, the first one left, and leave the remembered selection alone (`sessions/file_manager_menu`). Tests in
 `tests/integration/test_file_manager_menu.cpp`.
+
+## 7 December 2026: version 0.4.44, the About box's heading
+
+The name stands at the top of the icon, the link at its bottom and the copyright exactly between them, as in Chrono
+Vault, at every scale (`help/about_box.cpp`). Test: `the_three_lines_are_as_high_as_the_icon`.

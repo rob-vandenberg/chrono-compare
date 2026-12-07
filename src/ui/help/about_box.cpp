@@ -36,10 +36,14 @@
 #include <QSettings>
 #include <QVBoxLayout>
 
+#include <algorithm>
+#include <array>
+
 // --- Version ------------------------------------------------------------
-// about_box.cpp 0.4.40
+// about_box.cpp 0.4.44
 
 // --- Version history ----------------------------------------------------
+// v0.4.44: The three lines beside the icon are exactly as high as the icon, as in Chrono Vault
 // v0.4.40: Initial release
 
 namespace chrono_compare {
@@ -51,6 +55,65 @@ const QString geometryKey = QStringLiteral("about/geometry");
 constexpr int firstWidth = 560;
 constexpr int firstHeight = 440;
 constexpr int iconSize = 64;
+
+// The name at the top of the icon, the link at its bottom, the copyright exactly in the middle between them (as
+// Chrono Vault). Taller texts than the icon stand under each other.
+class Heading : public QWidget
+{
+public:
+    Heading(QLabel* name, QLabel* copyright, QLabel* link)
+        : m_lines{name, copyright, link}
+    {
+        for (QLabel* line : m_lines) {
+            line->setParent(this);
+        }
+    }
+
+    QSize sizeHint() const override
+    {
+        int width = 0;
+        int height = 0;
+        for (const QLabel* line : m_lines) {
+            width = std::max(width, line->sizeHint().width());
+            height += line->sizeHint().height();
+        }
+        return {width, std::max(height, scaledSize(iconSize))};
+    }
+
+    QSize minimumSizeHint() const override { return {0, sizeHint().height()}; }
+
+protected:
+    bool event(QEvent* event) override
+    {
+        // A line's words changed (another language): measured and placed again.
+        if (event->type() == QEvent::LayoutRequest) {
+            updateGeometry();
+            place();
+        }
+        return QWidget::event(event);
+    }
+
+    void resizeEvent(QResizeEvent* event) override
+    {
+        QWidget::resizeEvent(event);
+        place();
+    }
+
+private:
+    void place()
+    {
+        const int nameHeight = m_lines[0]->sizeHint().height();
+        const int copyrightHeight = m_lines[1]->sizeHint().height();
+        const int linkHeight = m_lines[2]->sizeHint().height();
+        const int linkTop = height() - linkHeight;
+        const double middle = (nameHeight / 2.0 + linkTop + linkHeight / 2.0) / 2.0;
+        m_lines[0]->setGeometry(0, 0, width(), nameHeight);
+        m_lines[1]->setGeometry(0, qRound(middle - copyrightHeight / 2.0), width(), copyrightHeight);
+        m_lines[2]->setGeometry(0, linkTop, width(), linkHeight);
+    }
+
+    std::array<QLabel*, 3> m_lines;
+};
 
 } // namespace
 
@@ -75,13 +138,16 @@ AboutBox::AboutBox(QSettings& settings, Updater& updater, QWidget* parent)
     auto* link = new QLabel(QStringLiteral("<a href=\"%1\">%1</a>").arg(repositoryPage.toString()));
     link->setTextFormat(Qt::RichText);
     link->setOpenExternalLinks(true);
-    auto* words = new QVBoxLayout;
-    words->addWidget(name);
-    words->addWidget(copyright);
-    words->addWidget(link);
+    icon->setObjectName(QStringLiteral("program-icon"));
+    name->setObjectName(QStringLiteral("name-line"));
+    copyright->setObjectName(QStringLiteral("copyright-line"));
+    link->setObjectName(QStringLiteral("link-line"));
+    auto* heading = new Heading(name, copyright, link);
+    // The heading is as high as the icon at every scale.
+    whenScaled(heading, [heading] { heading->updateGeometry(); });
     auto* top = new QHBoxLayout;
     top->addWidget(icon, 0, Qt::AlignTop);
-    top->addLayout(words, 1);
+    top->addWidget(heading, 1, Qt::AlignTop);
 
     m_licence->setReadOnly(true);
     auto* close = new QPushButton;
