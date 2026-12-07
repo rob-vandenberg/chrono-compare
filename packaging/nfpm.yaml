@@ -4,9 +4,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# nfpm.yaml 0.4.40
+# nfpm.yaml 0.4.43
 #
 # --- Version history ----------------------------------------------------
+# v0.4.43: Compare these files, Compare these folders in the file manager's menu
 # v0.4.40: Depends on OpenSSL, for the update check over HTTPS
 # v0.2.30: Recommends PulseAudio's library, for playing
 # v0.1.20: Suggests kio-fuse
@@ -50,6 +51,14 @@ contents:
       mode: 0755
   - src: packaging/chrono-compare-select-file.desktop
     dst: /usr/share/kio/servicemenus/chrono-compare-select-file.desktop
+    file_info:
+      mode: 0755
+  - src: packaging/chrono-compare-these-files.desktop
+    dst: /usr/share/kio/servicemenus/chrono-compare-these-files.desktop
+    file_info:
+      mode: 0755
+  - src: packaging/chrono-compare-these-folders.desktop
+    dst: /usr/share/kio/servicemenus/chrono-compare-these-folders.desktop
     file_info:
       mode: 0755
   - src: art/chrono-compare.svg

@@ -44,3 +44,4 @@ owner approved it with a Proceed (OR-13).
 | [D-037](decisions/D-037.md) | Settings > Keyboard shortcuts |
 | [D-038](decisions/D-038.md) | Delivery: `commit.sh`, `push.sh`, `build.sh` and `release.sh` |
 | [D-039](decisions/D-039.md) | The Help menu, the About box and updates |
+| [D-040](decisions/D-040.md) | Compare these files, Compare these folders in the file manager |

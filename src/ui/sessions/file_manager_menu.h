@@ -27,9 +27,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// file_manager_menu.h 0.1.20
+// file_manager_menu.h 0.4.43
 
 // --- Version history ----------------------------------------------------
+// v0.4.43: Compare these files, Compare these folders: both given at once
 // v0.1.20: Network places
 // v0.0.19: Initial release
 namespace chrono_compare {
@@ -48,7 +49,8 @@ public:
     // Remembers the first one. The answer is what to tell the person; empty when all went well.
     QString selectFirst(const FirstSelectionStore& store) const;
 
-    // Takes the first one, which is forgotten by it. The answer is what to tell the person.
+    // Takes the first one, which is forgotten by it; when both came with the menu, the one remembered stays and both
+    // are only checked. The answer is what to tell the person.
     QString takeFirst(const FirstSelectionStore& store);
 
     // Both, as they are told to the person while they are reached.
@@ -60,9 +62,12 @@ public:
     QString completePair(ProgramStart& start, const PlaceReacher& reach) const;
 
 private:
+    // "--compare-these-files" or "--compare-these-folders" with the two, the first one left.
+    static std::optional<FileManagerMenu> bothFromArguments(const QStringList& arguments);
     QString serverProblem(const PlaceAddress& address) const;
 
     bool m_selectsFirst = true;
+    bool m_bothGiven = false;
     FirstSelection::Kind m_kind = FirstSelection::Kind::Folder;
     PlaceAddress m_given;
     PlaceAddress m_first;

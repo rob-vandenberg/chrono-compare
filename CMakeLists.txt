@@ -17,12 +17,13 @@
 
 cmake_minimum_required(VERSION 3.21)
 
-project(chrono-compare VERSION 0.4.42 LANGUAGES CXX)
+project(chrono-compare VERSION 0.4.43 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.4.42
+# CMakeLists.txt 0.4.43
 
 # --- Version history ----------------------------------------------------
+# v0.4.43: Version 0.4.43
 # v0.4.42: Version 0.4.42
 # v0.4.41: Version 0.4.41
 # v0.4.40: Qt Network, for the update function

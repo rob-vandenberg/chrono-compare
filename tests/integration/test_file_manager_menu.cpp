@@ -37,9 +37,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_file_manager_menu.cpp 0.4.42
+// test_file_manager_menu.cpp 0.4.43
 
 // --- Version history ----------------------------------------------------
+// v0.4.43: Compare these files, Compare these folders
 // v0.4.42: A neutral host name in the test addresses
 // v0.4.41: A neutral server name in the test addresses
 // v0.2.36: Select folder / file to compare
@@ -68,6 +69,10 @@ private slots:
     void a_wait_shows_a_window_that_can_be_canceled();
     void a_short_wait_shows_no_window();
     void the_installed_items_have_the_agreed_words();
+    void two_folders_given_together_open_the_first_one_left();
+    void two_files_given_together_leave_the_remembered_one_alone();
+    void two_given_together_with_a_whole_server_are_told();
+    void the_items_for_two_have_the_agreed_words_and_kinds();
 
 private:
     QString folder(const QString& name) const;
@@ -321,6 +326,74 @@ void TestFileManagerMenu::the_installed_items_have_the_agreed_words()
         QVERIFY(content.contains(QByteArray("\nName=") + words + '\n'));
         QVERIFY(content.contains(QByteArray("\nExec=chrono-compare ") + command + '\n'));
         QVERIFY(content.contains("\nX-KDE-RequiredNumberOfUrls=1\n"));
+    }
+}
+
+void TestFileManagerMenu::two_folders_given_together_open_the_first_one_left()
+{
+    const QString first = folder(QStringLiteral("Backup"));
+    const QString second = folder(QStringLiteral("Now"));
+    std::optional<FileManagerMenu> given = FileManagerMenu::fromArguments(
+        {QStringLiteral("--compare-these-folders"), first, second});
+    QVERIFY(given);
+    QVERIFY(!given->selectsFirst());
+    QCOMPARE(given->takeFirst(*m_store), QString());
+    ProgramStart start;
+    QCOMPARE(given->completePair(start, [](const QString&) { return PlacePath{}; }), QString());
+    QCOMPARE(start.arguments, QStringList({first, second}));
+}
+
+void TestFileManagerMenu::two_files_given_together_leave_the_remembered_one_alone()
+{
+    const QString remembered = file(QStringLiteral("remembered.txt"));
+    QCOMPARE(menu("--select-first-file", remembered).selectFirst(*m_store), QString());
+    const QString first = file(QStringLiteral("a.txt"));
+    const QString second = file(QStringLiteral("b.txt"));
+    std::optional<FileManagerMenu> given =
+        FileManagerMenu::fromArguments({QStringLiteral("--compare-these-files"), first, second});
+    QVERIFY(given);
+    QCOMPARE(given->takeFirst(*m_store), QString());
+    ProgramStart start;
+    QCOMPARE(given->completePair(start, [](const QString&) { return PlacePath{}; }), QString());
+    QCOMPARE(start.arguments, QStringList({first, second}));
+    // "Compare to" still offers the one remembered.
+    QVERIFY(QFileInfo::exists(m_store->menuLink()));
+    QCOMPARE(pair("--compare-to-first-file", second, start), QString());
+    QCOMPARE(start.arguments, QStringList({remembered, second}));
+    // A file given where folders are asked for is not compared.
+    std::optional<FileManagerMenu> wrong =
+        FileManagerMenu::fromArguments({QStringLiteral("--compare-these-folders"), first, second});
+    QVERIFY(wrong);
+    QVERIFY(!wrong->completePair(start, [](const QString&) { return PlacePath{}; }).isEmpty());
+    QVERIFY(!FileManagerMenu::fromArguments({QStringLiteral("--compare-these-things"), first, second}));
+}
+
+void TestFileManagerMenu::two_given_together_with_a_whole_server_are_told()
+{
+    std::optional<FileManagerMenu> given = FileManagerMenu::fromArguments(
+        {QStringLiteral("--compare-these-folders"), folder(QStringLiteral("a")), QStringLiteral("net://EXAMPLEHOST/")});
+    QVERIFY(given);
+    QVERIFY(given->takeFirst(*m_store).contains(u"examplehost"));
+}
+
+void TestFileManagerMenu::the_items_for_two_have_the_agreed_words_and_kinds()
+{
+    QFile single(QStringLiteral(CHRONO_COMPARE_PACKAGING) + QStringLiteral("/chrono-compare-select-file.desktop"));
+    QVERIFY(single.open(QIODevice::ReadOnly));
+    const QByteArray singleContent = single.readAll();
+    const QByteArray protocols = singleContent.mid(singleContent.indexOf("\nX-KDE-Protocols="));
+    for (const auto& [name, words, command, kind] :
+         {std::tuple("files", "Compare these files", "--compare-these-files %U", "application/octet-stream;"),
+          std::tuple("folders", "Compare these folders", "--compare-these-folders %U", "inode/directory;")}) {
+        QFile item(QStringLiteral(CHRONO_COMPARE_PACKAGING) + QStringLiteral("/chrono-compare-these-")
+                   + QLatin1String(name) + QStringLiteral(".desktop"));
+        QVERIFY(item.open(QIODevice::ReadOnly));
+        const QByteArray content = item.readAll();
+        QVERIFY(content.contains(QByteArray("\nName=") + words + '\n'));
+        QVERIFY(content.contains(QByteArray("\nExec=chrono-compare ") + command + '\n'));
+        QVERIFY(content.contains(QByteArray("\nMimeType=") + kind + '\n'));
+        QVERIFY(content.contains("\nX-KDE-RequiredNumberOfUrls=2\n"));
+        QVERIFY(content.contains(protocols.left(protocols.indexOf('\n', 1) + 1)));
     }
 }
 

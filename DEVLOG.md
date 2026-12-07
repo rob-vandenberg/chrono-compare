@@ -277,3 +277,10 @@ a neutral name now.
 ## 7 December 2026: version 0.4.42, EXAMPLEHOST in two tests
 
 The name of 0.4.41 still matched the private word list; the two tests use "EXAMPLEHOST".
+
+## 7 December 2026: version 0.4.43, Compare these files and Compare these folders (D-040)
+
+Two items more in Dolphin's right-click menu, for exactly two files or exactly two folders
+(`packaging/chrono-compare-these-*.desktop`); the options `--compare-these-files` and `--compare-these-folders` open
+the pair, the first one left, and leave the remembered selection alone (`sessions/file_manager_menu`). Tests in
+`tests/integration/test_file_manager_menu.cpp`.

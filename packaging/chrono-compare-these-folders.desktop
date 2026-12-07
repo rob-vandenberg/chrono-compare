@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory;
+X-KDE-Protocols=file,net,map,smb,sftp,fish,ftp,nfs,webdav,webdavs
+X-KDE-RequiredNumberOfUrls=2
+X-KDE-Priority=TopLevel
+Actions=compareTheseFolders;
+
+[Desktop Action compareTheseFolders]
+Name=Compare these folders
+Icon=chrono-compare
+TryExec=chrono-compare
+Exec=chrono-compare --compare-these-folders %U

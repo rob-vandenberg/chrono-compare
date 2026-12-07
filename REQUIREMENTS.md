@@ -117,7 +117,8 @@ files or folders, three or four files for a merge, scripts, patches, standard in
 the first one left and this one right and forgets the selection at once. One selection is remembered, a file or a
 folder; a restart or logout forgets it. It also works on network places: `net` and `map` (Chrono
 Share), `smb`, `sftp`, `fish`, `ftp`, `nfs`, `webdav` and `webdavs`, mixed with local ones as the person likes; a place
-that takes over a second to reach shows a small window with Cancel. With several selected, the menu shows nothing of ours.
+that takes over a second to reach shows a small window with Cancel. With exactly two files selected it shows "Compare these files", with exactly two folders "Compare these folders"
+(the first one left; the one remembered stays); otherwise, with several selected, nothing of ours (D-040).
 
 10.3 Version control programs can call it and wait for it. 10.4 External programs as "Open With" items.
 

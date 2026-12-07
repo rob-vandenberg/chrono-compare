@@ -20,15 +20,19 @@
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// file_manager_menu.cpp 0.1.20
+// file_manager_menu.cpp 0.4.43
 
 // --- Version history ----------------------------------------------------
+// v0.4.43: Compare these files, Compare these folders: both given at once
 // v0.1.20: Network places
 // v0.0.19: Initial release
 namespace chrono_compare {
 
 std::optional<FileManagerMenu> FileManagerMenu::fromArguments(const QStringList& arguments)
 {
+    if (arguments.size() == 3) {
+        return bothFromArguments(arguments);
+    }
     if (arguments.size() != 2) {
         return std::nullopt;
     }
@@ -46,6 +50,23 @@ std::optional<FileManagerMenu> FileManagerMenu::fromArguments(const QStringList&
         return std::nullopt;
     }
     menu.m_given = PlaceAddress::fromArgument(arguments.last());
+    return menu;
+}
+
+std::optional<FileManagerMenu> FileManagerMenu::bothFromArguments(const QStringList& arguments)
+{
+    FileManagerMenu menu;
+    menu.m_selectsFirst = false;
+    menu.m_bothGiven = true;
+    if (arguments.first() == QLatin1String("--compare-these-folders")) {
+        menu.m_kind = FirstSelection::Kind::Folder;
+    } else if (arguments.first() == QLatin1String("--compare-these-files")) {
+        menu.m_kind = FirstSelection::Kind::File;
+    } else {
+        return std::nullopt;
+    }
+    menu.m_first = PlaceAddress::fromArgument(arguments.at(1));
+    menu.m_given = PlaceAddress::fromArgument(arguments.at(2));
     return menu;
 }
 
@@ -67,6 +88,15 @@ QString FileManagerMenu::selectFirst(const FirstSelectionStore& store) const
 
 QString FileManagerMenu::takeFirst(const FirstSelectionStore& store)
 {
+    if (m_bothGiven) {
+        // Both came with the menu: the one remembered stays as it is.
+        for (const PlaceAddress& place : {m_first, m_given}) {
+            if (place.kind() == PlaceAddress::Kind::Server) {
+                return serverProblem(place);
+            }
+        }
+        return {};
+    }
     const std::optional<FirstSelection> first = store.take(m_kind);
     if (!first) {
         return m_kind == FirstSelection::Kind::Folder
