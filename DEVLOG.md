@@ -289,3 +289,7 @@ the pair, the first one left, and leave the remembered selection alone (`session
 
 The name stands at the top of the icon, the link at its bottom and the copyright exactly between them, as in Chrono
 Vault, at every scale (`help/about_box.cpp`). Test: `the_three_lines_are_as_high_as_the_icon`.
+
+## 7 December 2026: version 0.4.45, the gap under the About box's icon
+
+13 pixels between the icon and the licence text at 100%, measured in Chrono Vault's About box (`help/about_box.cpp`).

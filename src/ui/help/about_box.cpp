@@ -40,9 +40,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// about_box.cpp 0.4.44
+// about_box.cpp 0.4.45
 
 // --- Version history ----------------------------------------------------
+// v0.4.45: 13 pixels between the icon and the licence text, as in Chrono Vault
 // v0.4.44: The three lines beside the icon are exactly as high as the icon, as in Chrono Vault
 // v0.4.40: Initial release
 
@@ -55,6 +56,7 @@ const QString geometryKey = QStringLiteral("about/geometry");
 constexpr int firstWidth = 560;
 constexpr int firstHeight = 440;
 constexpr int iconSize = 64;
+constexpr int iconToLicence = 13;
 
 // The name at the top of the icon, the link at its bottom, the copyright exactly in the middle between them (as
 // Chrono Vault). Taller texts than the icon stand under each other.
@@ -171,9 +173,13 @@ AboutBox::AboutBox(QSettings& settings, Updater& updater, QWidget* parent)
     buttons->addWidget(m_answer, 1);
     buttons->addWidget(close);
 
+    // 13 pixels between the icon and the licence text at 100%, as in Chrono Vault.
+    auto* upper = new QVBoxLayout;
+    upper->addLayout(top);
+    upper->addWidget(m_licence, 1);
+    whenScaled(this, [upper] { upper->setSpacing(scaledSize(iconToLicence)); });
     auto* layout = new QVBoxLayout(this);
-    layout->addLayout(top);
-    layout->addWidget(m_licence, 1);
+    layout->addLayout(upper, 1);
     layout->addLayout(buttons);
     // 12 pixels around, 24 above the buttons.
     applySpacingStandard(layout);

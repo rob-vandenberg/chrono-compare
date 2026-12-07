@@ -25,11 +25,13 @@
 #include "sessions/program.h"
 #include "settings/appearance.h"
 #include "settings/program_scale.h"
+#include "settings/scaled_sizes.h"
 #include "update/updater.h"
 #include "version.h"
 
 #include <QAction>
 #include <QLabel>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -39,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_about.cpp 0.4.44
+// test_about.cpp 0.4.45
 
 // --- Version history ----------------------------------------------------
+// v0.4.45: 13 pixels between the icon and the licence text
 // v0.4.44: The three lines beside the icon are as high as the icon
 // v0.4.40: Initial release: the About window
 
@@ -168,6 +171,9 @@ void TestAbout::the_three_lines_are_as_high_as_the_icon()
         QCOMPARE(top(link) + link->height(), top(icon) + icon->height());
         const double middle = (top(name) + name->height() / 2.0 + top(link) + link->height() / 2.0) / 2.0;
         QVERIFY2(std::abs(top(copyright) + copyright->height() / 2.0 - middle) <= 1.0, qPrintable(QString::number(percent)));
+        const auto* licence = about->findChild<QPlainTextEdit*>();
+        QVERIFY(licence);
+        QCOMPARE(top(licence) - (top(icon) + icon->height()), scaledSize(13));
         about->close();
     }
     setProgramScale(100);
