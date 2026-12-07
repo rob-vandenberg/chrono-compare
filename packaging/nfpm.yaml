@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Chrono Compare, a program that compares and merges files and folders.
+# Copyright (C) 2026 Rob Vandenberg
+#
+# --- Version ------------------------------------------------------------
+# nfpm.yaml 0.4.40
+#
+# --- Version history ----------------------------------------------------
+# v0.4.40: Depends on OpenSSL, for the update check over HTTPS
+# v0.2.30: Recommends PulseAudio's library, for playing
+# v0.1.20: Suggests kio-fuse
+# v0.0.19: The items of the right-click menu in the file manager Dolphin
+# v0.0.1: Initial release
+#
+# The .deb and the .rpm of Chrono Compare, made by build.sh from the program folder the builder image made
+# (D-008, D-038). Paths are relative to the project folder. The packaging tool writes only the dependencies listed here:
+# what Qt itself needs from a machine, in each system's own names; Qt ships inside the package.
+# The maintainer's contact is the owner's own setting, CHRONO_COMPARE_MAINTAINER, set by delivery.conf for build.sh.
+name: chrono-compare
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: 1
+section: utils
+priority: optional
+maintainer: ${CHRONO_COMPARE_MAINTAINER}
+description: |
+  Chrono Compare: compares and merges files and folders.
+vendor: Rob Vandenberg
+homepage: https://github.com/rob-vandenberg/chrono-compare
+license: AGPL-3.0-only
+
+# Opens network places for the right-click menu; sounds go out through PulseAudio or ALSA.
+suggests:
+  - kio-fuse
+
+contents:
+  - src: build-release/chrono-compare
+    dst: /opt/chrono-compare
+    type: tree
+  - src: /opt/chrono-compare/chrono-compare
+    dst: /usr/bin/chrono-compare
+    type: symlink
+  - src: packaging/chrono-compare.desktop
+    dst: /usr/share/applications/chrono-compare.desktop
+  - src: packaging/chrono-compare-select-folder.desktop
+    dst: /usr/share/kio/servicemenus/chrono-compare-select-folder.desktop
+    file_info:
+      mode: 0755
+  - src: packaging/chrono-compare-select-file.desktop
+    dst: /usr/share/kio/servicemenus/chrono-compare-select-file.desktop
+    file_info:
+      mode: 0755
+  - src: art/chrono-compare.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/chrono-compare.svg
+  - src: build-release/chrono-compare/icons/chrono-compare-48.png
+    dst: /usr/share/icons/hicolor/48x48/apps/chrono-compare.png
+  - src: build-release/chrono-compare/icons/chrono-compare-128.png
+    dst: /usr/share/icons/hicolor/128x128/apps/chrono-compare.png
+  - src: build-release/chrono-compare/icons/chrono-compare-256.png
+    dst: /usr/share/icons/hicolor/256x256/apps/chrono-compare.png
+  - src: LICENSE
+    dst: /usr/share/doc/chrono-compare/LICENSE
+  - src: fonts/OFL.txt
+    dst: /usr/share/doc/chrono-compare/OFL.txt
+
+overrides:
+  deb:
+    recommends:
+      - libpulse0
+    depends:
+      - libgssapi-krb5-2
+      - libssl3 | libssl3t64
+      - libglib2.0-0 | libglib2.0-0t64
+      - libfontconfig1
+      - libfreetype6
+      - libdbus-1-3
+      - libegl1
+      - libopengl0
+      - libgl1
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+      - libx11-6
+      - libx11-xcb1
+      - libxcb1
+      - libxcb-cursor0
+      - libxcb-icccm4
+      - libxcb-image0
+      - libxcb-keysyms1
+      - libxcb-randr0
+      - libxcb-render0
+      - libxcb-render-util0
+      - libxcb-shape0
+      - libxcb-shm0
+      - libxcb-sync1
+      - libxcb-xfixes0
+      - libxcb-xinput0
+      - libxcb-xkb1
+      - libxcb-util1
+      - libwayland-client0
+      - libwayland-cursor0
+      - libwayland-egl1
+  rpm:
+    recommends:
+      - libpulse.so.0()(64bit)
+    depends:
+      - libgssapi_krb5.so.2()(64bit)
+      - libssl.so.3()(64bit)
+      - libglib-2.0.so.0()(64bit)
+      - libgthread-2.0.so.0()(64bit)
+      - libfontconfig.so.1()(64bit)
+      - libfreetype.so.6()(64bit)
+      - libdbus-1.so.3()(64bit)
+      - libEGL.so.1()(64bit)
+      - libOpenGL.so.0()(64bit)
+      - libGL.so.1()(64bit)
+      - libxkbcommon.so.0()(64bit)
+      - libxkbcommon-x11.so.0()(64bit)
+      - libX11.so.6()(64bit)
+      - libX11-xcb.so.1()(64bit)
+      - libxcb.so.1()(64bit)
+      - libxcb-cursor.so.0()(64bit)
+      - libxcb-icccm.so.4()(64bit)
+      - libxcb-image.so.0()(64bit)
+      - libxcb-keysyms.so.1()(64bit)
+      - libxcb-randr.so.0()(64bit)
+      - libxcb-render.so.0()(64bit)
+      - libxcb-render-util.so.0()(64bit)
+      - libxcb-shape.so.0()(64bit)
+      - libxcb-shm.so.0()(64bit)
+      - libxcb-sync.so.1()(64bit)
+      - libxcb-xfixes.so.0()(64bit)
+      - libxcb-xinput.so.0()(64bit)
+      - libxcb-xkb.so.1()(64bit)
+      - libxcb-util.so.1()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libwayland-cursor.so.0()(64bit)
+      - libwayland-egl.so.1()(64bit)

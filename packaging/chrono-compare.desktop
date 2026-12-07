@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Chrono Compare
+GenericName=File and Folder Comparison
+Comment=Compare and merge files and folders
+Exec=chrono-compare
+Icon=chrono-compare
+Terminal=false
+Categories=Utility;Development;Qt;
+Keywords=compare;diff;merge;sync;folder;file;

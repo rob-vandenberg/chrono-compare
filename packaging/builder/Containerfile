@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Chrono Compare, a program that compares and merges files and folders.
+# Copyright (C) 2026 Rob Vandenberg
+#
+# --- Version ------------------------------------------------------------
+# Containerfile 0.4.40
+#
+# --- Version history ----------------------------------------------------
+# v0.4.40: Made from the folder packaging/builder, as build.sh does; build_libraries.sh lives beside it
+# v0.2.29: The libraries; made from the folder packaging
+# v0.0.1: Initial release
+#
+# The builder image of the Linux release (D-008): a deliberately old system, Ubuntu 22.04, so the packages run on
+# systems of many ages, with everything a build needs that the system does not have. Made once by build.sh,
+# and again only when this file or builder_setup.sh changes: the image's name carries a checksum of the two. A change of
+# build_libraries.sh therefore raises the version line of this file too. The folder it is made from is packaging/builder.
+FROM docker.io/library/ubuntu:22.04
+COPY builder_setup.sh /setup/builder_setup.sh
+RUN bash /setup/builder_setup.sh
+COPY build_libraries.sh /setup/build_libraries.sh
+RUN PATH="/opt/tools/bin:$PATH" bash /setup/build_libraries.sh /opt/libraries

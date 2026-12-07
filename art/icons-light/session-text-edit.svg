@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- SPDX-License-Identifier: AGPL-3.0-only; Copyright (C) 2026 Rob Vandenberg -->
+  <g transform="translate(8 8) scale(1.2)"><path d="M2 2h22l8 8v30H2z" fill="#fbfcfd" stroke="#555c65" stroke-width="2"/><path d="M24 2v8h8" fill="#4b5e73" stroke="#7a8490" stroke-width="2"/><path d="M7 16h20M7 22h20M7 28h20M7 34h14" stroke="#8a94a0" stroke-width="2.5"/></g><path d="m30 46 4-11 20-20 7 7-20 20z" fill="#e6a52e" stroke="#9a6a12" stroke-width="2"/>
+</svg>
