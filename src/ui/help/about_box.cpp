@@ -46,9 +46,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// about_box.cpp 0.4.47
+// about_box.cpp 0.4.48
 
 // --- Version history ----------------------------------------------------
+// v0.4.48: Check for update at least 150 pixels wide, Close at least 100 (the owner)
 // v0.4.47: As section 6 of the application requirements: sizes, colours of both themes, a scroll bar beside the
 //          licence, the licence file the package installs, the focus on the licence
 // v0.4.46: 15 pixels between the icon and the text, 17 between the icon and the licence, as in Chrono IP Scanner
@@ -74,6 +75,9 @@ constexpr int insideLicence = 12;
 constexpr int licenceToButtons = 24;
 constexpr int buttonHeight = 36;
 constexpr int buttonPadding = 12;
+// The owner, 7 December 2026; a longer label (a translation) makes a button wider.
+constexpr int checkWidth = 150;
+constexpr int closeWidth = 100;
 // 18 + 629 + 6 + 18 + 18 wide, 18 + 80 + 18 + 302 + 24 + 36 + 18 high.
 constexpr int contentWidth = margin + licenceWidth + licenceToScrollBar + scrollBarWidth + margin;
 constexpr int contentHeight = margin + iconSize + iconToLicence + licenceHeight + licenceToButtons + buttonHeight + margin;
@@ -272,6 +276,8 @@ AboutBox::AboutBox(QSettings& settings, Updater& updater, QWidget* parent)
         m_scrollBar->setFixedWidth(scaledSize(scrollBarWidth));
         m_check->setFixedHeight(scaledSize(buttonHeight));
         m_close->setFixedHeight(scaledSize(buttonHeight));
+        m_check->setMinimumWidth(scaledSize(checkWidth));
+        m_close->setMinimumWidth(scaledSize(closeWidth));
         setMinimumSize(scaledSize(contentWidth), scaledSize(contentHeight));
         // Bold at 1.4 times the program font, also after a change of the UI scale.
         QFont large = QApplication::font();

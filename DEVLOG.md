@@ -317,3 +317,8 @@ thread from `/usr/share/doc/chrono-compare/LICENSE` (a development build reads t
 gone. New files `help/licence_text`, `help/licence_scroll_bar`, `help/about_colors.h`. Tests: `test_about` (9) and
 `test_help_menu` (8) pass. Two review rounds: the installed licence path, the button states and Shift with the keys
 were fixed after the first; the second found nothing real. The README's About picture taken again.
+
+## 7 December 2026: version 0.4.48, the About box's button widths
+
+Check for update at least 150 pixels wide and Close at least 100 at 100% (the owner); a longer label still makes a
+button wider. Test: `test_about`. No reviewers (the owner).

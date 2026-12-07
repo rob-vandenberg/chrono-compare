@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_about.cpp 0.4.47
+// test_about.cpp 0.4.48
 
 // --- Version history ----------------------------------------------------
+// v0.4.48: Check for update 150 pixels wide, Close 100
 // v0.4.47: As section 6 of the application requirements: sizes, colours, keys, the licence file only
 // v0.4.46: 15 pixels from the icon to the text, 17 to the licence, the icon in the middle of the lines
 // v0.4.45: 13 pixels between the icon and the licence text
@@ -202,6 +203,7 @@ void TestAbout::the_three_lines_are_as_high_as_the_icon()
         QCOMPARE(licence->document()->documentMargin(), double(scaledSize(12)));
         for (const QPushButton* button : buttons) {
             QCOMPARE(button->height(), scaledSize(36));
+            QCOMPARE(button->width(), scaledSize(button->text() == QStringLiteral("Close") ? 100 : 150));
             QCOMPARE(at(button).y(), at(licence).y() + licence->height() + scaledSize(24));
             QCOMPARE(about->height() - (at(button).y() + button->height()), scaledSize(18));
         }
