@@ -293,3 +293,16 @@ Vault, at every scale (`help/about_box.cpp`). Test: `the_three_lines_are_as_high
 ## 7 December 2026: version 0.4.45, the gap under the About box's icon
 
 13 pixels between the icon and the licence text at 100%, measured in Chrono Vault's About box (`help/about_box.cpp`).
+
+## 7 December 2026: version 0.4.46, the About box measured in Chrono IP Scanner
+
+15 pixels between the icon and the text, 17 between the icon and the licence text at 100%, and the icon in the middle
+of the three lines, measured in the owner's screenshot of Chrono IP Scanner's About box (`help/about_box.cpp`).
+
+## 7 December 2026: README with pictures, as in Chrono IP Scanner (0.4.46, documents only)
+
+`README.md` laid out as Chrono IP Scanner's: seven pictures in `images/readme/` (Folder Compare dark and light, Text
+Compare dark, Picture Compare light, Settings > General light, the update offer light, the About box dark), made by a
+private program in `scratchpad/readme-pictures/` from made-up files in a temporary folder. New Settings section; the
+lines "not released yet" and "when the first version is released" removed; Compare these files and Compare these
+folders added. No code changed, no tests, no reviewers.

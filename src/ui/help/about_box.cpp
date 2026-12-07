@@ -40,9 +40,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// about_box.cpp 0.4.45
+// about_box.cpp 0.4.46
 
 // --- Version history ----------------------------------------------------
+// v0.4.46: 15 pixels between the icon and the text, 17 between the icon and the licence, as in Chrono IP Scanner
 // v0.4.45: 13 pixels between the icon and the licence text, as in Chrono Vault
 // v0.4.44: The three lines beside the icon are exactly as high as the icon, as in Chrono Vault
 // v0.4.40: Initial release
@@ -56,16 +57,20 @@ const QString geometryKey = QStringLiteral("about/geometry");
 constexpr int firstWidth = 560;
 constexpr int firstHeight = 440;
 constexpr int iconSize = 64;
-constexpr int iconToLicence = 13;
+// Measured in Chrono IP Scanner's About box, in pixels at 100%.
+constexpr int iconToText = 15;
+constexpr int iconToLicence = 17;
 
-// The name at the top of the icon, the link at its bottom, the copyright exactly in the middle between them (as
-// Chrono Vault). Taller texts than the icon stand under each other.
+// The icon, and beside it the name at the top, the link at the bottom and the copyright exactly in the middle between
+// them; the icon stands in the middle of the three lines (as Chrono IP Scanner). Below them the room to the licence.
 class Heading : public QWidget
 {
 public:
-    Heading(QLabel* name, QLabel* copyright, QLabel* link)
-        : m_lines{name, copyright, link}
+    Heading(QLabel* icon, QLabel* name, QLabel* copyright, QLabel* link)
+        : m_icon(icon)
+        , m_lines{name, copyright, link}
     {
+        m_icon->setParent(this);
         for (QLabel* line : m_lines) {
             line->setParent(this);
         }
@@ -74,15 +79,22 @@ public:
     QSize sizeHint() const override
     {
         int width = 0;
-        int height = 0;
         for (const QLabel* line : m_lines) {
             width = std::max(width, line->sizeHint().width());
-            height += line->sizeHint().height();
         }
-        return {width, std::max(height, scaledSize(iconSize))};
+        const int icon = scaledSize(iconSize);
+        const int row = rowHeight();
+        const int belowIcon = row - iconTop() - icon;
+        return {icon + scaledSize(iconToText) + width, row + std::max(0, scaledSize(iconToLicence) - belowIcon)};
     }
 
     QSize minimumSizeHint() const override { return {0, sizeHint().height()}; }
+
+    void refresh()
+    {
+        updateGeometry();
+        place();
+    }
 
 protected:
     bool event(QEvent* event) override
@@ -102,18 +114,35 @@ protected:
     }
 
 private:
+    // The three lines, or the icon when it is taller.
+    int rowHeight() const
+    {
+        int height = 0;
+        for (const QLabel* line : m_lines) {
+            height += line->sizeHint().height();
+        }
+        return std::max(height, scaledSize(iconSize));
+    }
+
+    int iconTop() const { return (rowHeight() - scaledSize(iconSize)) / 2; }
+
     void place()
     {
+        const int icon = scaledSize(iconSize);
+        m_icon->setGeometry(0, iconTop(), icon, icon);
+        const int left = icon + scaledSize(iconToText);
+        const int lineWidth = std::max(0, width() - left);
         const int nameHeight = m_lines[0]->sizeHint().height();
         const int copyrightHeight = m_lines[1]->sizeHint().height();
         const int linkHeight = m_lines[2]->sizeHint().height();
-        const int linkTop = height() - linkHeight;
+        const int linkTop = rowHeight() - linkHeight;
         const double middle = (nameHeight / 2.0 + linkTop + linkHeight / 2.0) / 2.0;
-        m_lines[0]->setGeometry(0, 0, width(), nameHeight);
-        m_lines[1]->setGeometry(0, qRound(middle - copyrightHeight / 2.0), width(), copyrightHeight);
-        m_lines[2]->setGeometry(0, linkTop, width(), linkHeight);
+        m_lines[0]->setGeometry(left, 0, lineWidth, nameHeight);
+        m_lines[1]->setGeometry(left, qRound(middle - copyrightHeight / 2.0), lineWidth, copyrightHeight);
+        m_lines[2]->setGeometry(left, linkTop, lineWidth, linkHeight);
     }
 
+    QLabel* m_icon;
     std::array<QLabel*, 3> m_lines;
 };
 
@@ -144,12 +173,9 @@ AboutBox::AboutBox(QSettings& settings, Updater& updater, QWidget* parent)
     name->setObjectName(QStringLiteral("name-line"));
     copyright->setObjectName(QStringLiteral("copyright-line"));
     link->setObjectName(QStringLiteral("link-line"));
-    auto* heading = new Heading(name, copyright, link);
-    // The heading is as high as the icon at every scale.
-    whenScaled(heading, [heading] { heading->updateGeometry(); });
-    auto* top = new QHBoxLayout;
-    top->addWidget(icon, 0, Qt::AlignTop);
-    top->addWidget(heading, 1, Qt::AlignTop);
+    auto* heading = new Heading(icon, name, copyright, link);
+    // Measured and placed again at every scale.
+    whenScaled(heading, [heading] { heading->refresh(); });
 
     m_licence->setReadOnly(true);
     auto* close = new QPushButton;
@@ -173,11 +199,11 @@ AboutBox::AboutBox(QSettings& settings, Updater& updater, QWidget* parent)
     buttons->addWidget(m_answer, 1);
     buttons->addWidget(close);
 
-    // 13 pixels between the icon and the licence text at 100%, as in Chrono Vault.
+    // The heading holds the room down to the licence text.
     auto* upper = new QVBoxLayout;
-    upper->addLayout(top);
+    upper->setSpacing(0);
+    upper->addWidget(heading);
     upper->addWidget(m_licence, 1);
-    whenScaled(this, [upper] { upper->setSpacing(scaledSize(iconToLicence)); });
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(upper, 1);
     layout->addLayout(buttons);

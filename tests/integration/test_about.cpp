@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_about.cpp 0.4.45
+// test_about.cpp 0.4.46
 
 // --- Version history ----------------------------------------------------
+// v0.4.46: 15 pixels from the icon to the text, 17 to the licence, the icon in the middle of the lines
 // v0.4.45: 13 pixels between the icon and the licence text
 // v0.4.44: The three lines beside the icon are as high as the icon
 // v0.4.40: Initial release: the About window
@@ -167,13 +168,19 @@ void TestAbout::the_three_lines_are_as_high_as_the_icon()
         const auto* link = about->findChild<QLabel*>(QStringLiteral("link-line"));
         QVERIFY(icon && name && copyright && link);
         const auto top = [about](const QWidget* widget) { return widget->mapTo(about, QPoint(0, 0)).y(); };
-        QTRY_COMPARE(top(name), top(icon));
-        QCOMPARE(top(link) + link->height(), top(icon) + icon->height());
+        const auto left = [about](const QWidget* widget) { return widget->mapTo(about, QPoint(0, 0)).x(); };
+        // The icon in the middle of the three lines, which are as high as the icon when they fit.
+        QTRY_VERIFY(name->isVisible());
+        const double linesMiddle = (top(name) + top(link) + link->height()) / 2.0;
+        QVERIFY(std::abs(top(icon) + icon->height() / 2.0 - linesMiddle) <= 1.0);
+        QVERIFY(top(name) <= top(icon));
+        QVERIFY(top(link) + link->height() >= top(icon) + icon->height());
+        QCOMPARE(left(name) - (left(icon) + icon->width()), scaledSize(15));
         const double middle = (top(name) + name->height() / 2.0 + top(link) + link->height() / 2.0) / 2.0;
         QVERIFY2(std::abs(top(copyright) + copyright->height() / 2.0 - middle) <= 1.0, qPrintable(QString::number(percent)));
         const auto* licence = about->findChild<QPlainTextEdit*>();
         QVERIFY(licence);
-        QCOMPARE(top(licence) - (top(icon) + icon->height()), scaledSize(13));
+        QCOMPARE(top(licence) - (top(icon) + icon->height()), scaledSize(17));
         about->close();
     }
     setProgramScale(100);

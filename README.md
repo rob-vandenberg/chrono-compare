@@ -5,7 +5,23 @@ colours what differs, and lets you copy, merge and edit until both sides are as 
 
 It runs on Linux, in a dark or a light theme, and scales from 50% to 200%.
 
-**In development, not released yet.** See [ROADMAP.md](ROADMAP.md) for what is done and what follows.
+![Folder Compare (dark theme)](images/readme/folder-compare-dark.png)
+
+*Folder Compare, dark theme. All files and folders in these pictures are made up.*
+
+![Folder Compare (light theme)](images/readme/folder-compare-light.png)
+
+*The same window in the light theme.*
+
+![Text Compare (dark theme)](images/readme/text-compare-dark.png)
+
+*Text Compare of two versions of a source file, dark theme.*
+
+![Picture Compare (light theme)](images/readme/picture-compare-light.png)
+
+*Picture Compare, light theme.*
+
+See [ROADMAP.md](ROADMAP.md) for what is done and what follows.
 
 ## What it does
 
@@ -31,15 +47,30 @@ It runs on Linux, in a dark or a light theme, and scales from 50% to 200%.
 10. **Snapshots** keep a folder's listing, to compare with later.
 11. **Sessions and workspaces:** every comparison can be saved with its settings and opened again; a workspace keeps
     your open windows and tabs.
-12. **In your file manager:** in Dolphin, right-click a file or folder, choose "Select file to compare", then
-    right-click another and choose "Compare to".
+12. **In your file manager:** in Dolphin, right-click a file or folder, choose "Select file to compare" or "Select
+    folder to compare", then right-click another and choose "Compare to". With exactly two files selected, "Compare
+    these files"; with exactly two folders, "Compare these folders".
 13. **Never loses your data:** every file is written to a new file first and put in place only when it is whole.
 14. **Updates itself:** it finds a newer version on GitHub, downloads it, checks it against GitHub's SHA-256
     fingerprint and installs it, after you agree.
 
+## Settings
+
+Tools > Options... opens Settings, one window with a list of sections on the left: General, Startup, Tabs, Colors
+and fonts (for the folder views, the file views, Media Compare and Picture Compare), Text Editing, Next Difference,
+Backups, File Operations, Archive Types, Toolbars, Shortcuts, Menus, Keyboard shortcuts and Tweaks.
+
+1. **General:** language, theme (Light, Dark or Follow the system), UI scaling from 50% to 200%, and how often to
+   check for updates (Daily, Weekly, Monthly or Never).
+2. **Keyboard shortcuts:** a key, or several, for every command.
+
+![Settings, General (light theme)](images/readme/settings-light.png)
+
+*Settings > General, light theme.*
+
 ## Installing
 
-When the first version is released, the packages will be on the
+Download the package for your system from the
 [releases page](https://github.com/rob-vandenberg/chrono-compare/releases):
 
 | System | Package |
@@ -50,7 +81,7 @@ When the first version is released, the packages will be on the
 Open the package with your software installer, or install it from a terminal, for example:
 
 ```bash
-sudo apt install ./chrono-compare-0.4.40-amd64.deb
+sudo apt install ./chrono-compare-0.4.46-amd64.deb
 ```
 
 The package brings everything the program itself needs.
@@ -60,6 +91,10 @@ The package brings everything the program itself needs.
 Chrono Compare looks for a newer version on GitHub by itself, as often as Settings > General says (daily at first),
 and whenever you click **Check for update** in the About box (Help > About..., or F1).
 
+![An update is available (light theme)](images/readme/update-available-light.png)
+
+*An update is offered.*
+
 1. **Download** saves the new package in your Downloads folder, shows its progress and can be stopped. The file is
    checked against GitHub's SHA-256 fingerprint; a file that does not match is thrown away.
 2. **Install** hands the package to your system's software installer, which asks for your password.
@@ -68,6 +103,10 @@ and whenever you click **Check for update** in the About box (Help > About..., o
 
 The requests to GitHub carry only the program's name and version. A copy that was not installed from a package
 cannot update itself, and says so.
+
+![The About box (dark theme)](images/readme/about-dark.png)
+
+*The About box, dark theme.*
 
 ## Building from source
 
